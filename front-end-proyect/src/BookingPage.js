@@ -38,9 +38,9 @@ function BookingPage({ availableTimes = [], dispatch, submitForm }) {
               </p>
             </aside>
 
-            <div className="booking-slots-card">
+            <div className="booking-slots-card" aria-live="polite">
               <h4>Available Time Slots</h4>
-              <ul className="booking-slots-list">
+              <ul className="booking-slots-list" aria-label="Available reservation times">
                 {availableTimes.map((slot) => (
                   <BookingSlot key={slot} time={slot} />
                 ))}

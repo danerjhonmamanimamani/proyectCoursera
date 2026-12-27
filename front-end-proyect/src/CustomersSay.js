@@ -52,7 +52,9 @@ function CustomersSay() {
                 </div>
                 <h4 className="testimonial-card__name">{item.name}</h4>
               </div>
-              <p className="testimonial-card__review">{item.review}</p>
+              <blockquote className="testimonial-card__review">
+                {item.review}
+              </blockquote>
             </article>
           ))}
         </div>

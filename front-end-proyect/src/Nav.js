@@ -1,15 +1,31 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+
+const navItems = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/menu', label: 'Menu' },
+  { to: '/booking', label: 'Reservations' },
+  { to: '/order-online', label: 'Order Online' },
+  { to: '/login', label: 'Login' },
+];
 
 function Nav() {
+  const { pathname } = useLocation();
+
   return (
     <nav className="site-nav" aria-label="Main navigation">
       <ul className="site-nav__list">
-        <li><Link className="site-nav__link" to="/">Home</Link></li>
-        <li><Link className="site-nav__link" to="/about">About</Link></li>
-        <li><Link className="site-nav__link" to="/menu">Menu</Link></li>
-        <li><Link className="site-nav__link" to="/booking">Reservations</Link></li>
-        <li><Link className="site-nav__link" to="/order-online">Order Online</Link></li>
-        <li><Link className="site-nav__link" to="/login">Login</Link></li>
+        {navItems.map(({ to, label }) => (
+          <li key={to}>
+            <Link
+              className="site-nav__link"
+              to={to}
+              aria-current={pathname === to ? 'page' : undefined}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );

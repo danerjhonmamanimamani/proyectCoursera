@@ -77,8 +77,10 @@ function BookingForm({ availableTimes = [], dispatch = () => {}, submitForm = ()
   };
 
   return (
-    <form className="booking-form" onSubmit={handleSubmit} noValidate={false}>
-      <div className="booking-form__field">
+    <form className="booking-form" onSubmit={handleSubmit} aria-label="Table reservation form">
+      <fieldset className="booking-form__fieldset">
+        <legend className="sr-only">Reservation details</legend>
+        <div className="booking-form__field">
         <label htmlFor="res-date">Choose date</label>
         <input
           type="date"
@@ -179,13 +181,14 @@ function BookingForm({ availableTimes = [], dispatch = () => {}, submitForm = ()
         )}
       </div>
 
-      <input
-        type="submit"
-        value="Make Your reservation"
-        className="cta-button booking-form__submit"
-        disabled={!isFormValid}
-        aria-label="On Click"
-      />
+        <input
+          type="submit"
+          value="Make Your reservation"
+          className="cta-button booking-form__submit"
+          disabled={!isFormValid}
+          aria-label="On Click"
+        />
+      </fieldset>
     </form>
   );
 }

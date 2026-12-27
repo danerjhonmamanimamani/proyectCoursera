@@ -43,7 +43,7 @@ function Main() {
   }
 
   return (
-    <main className="site-main">
+    <main id="main-content" className="site-main">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route

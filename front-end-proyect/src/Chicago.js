@@ -19,7 +19,7 @@ function Chicago() {
           </p>
         </div>
 
-        <div className="about__media">
+        <figure className="about__media">
           <img
             src={marioAdrianA}
             alt="Mario and Adrian preparing dishes in the Little Lemon kitchen"
@@ -30,7 +30,7 @@ function Chicago() {
             alt="Mario and Adrian smiling together at Little Lemon Chicago"
             className="about__photo about__photo--front"
           />
-        </div>
+        </figure>
       </div>
     </section>
   );

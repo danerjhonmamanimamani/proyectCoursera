@@ -41,7 +41,7 @@ function Specials() {
           <h2 id="specials-heading" className="specials__title">
             This weeks specials!
           </h2>
-          <Link to="/menu" className="cta-button">
+          <Link to="/menu" className="cta-button" aria-label="On Click">
             Online Menu
           </Link>
         </div>
