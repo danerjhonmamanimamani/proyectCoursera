@@ -1,10 +1,11 @@
 import { useReducer } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import HomePage from './HomePage';
 import BookingPage from './BookingPage';
+import ConfirmedBooking from './ConfirmedBooking';
 import Specials from './Specials';
 import Chicago from './Chicago';
-import { fetchAPI } from './api';
+import { fetchAPI, submitAPI } from './api';
 
 function toLocalDate(dateInput) {
   if (dateInput instanceof Date) {
@@ -32,6 +33,14 @@ export function updateTimes(state, action) {
 
 function Main() {
   const [availableTimes, dispatch] = useReducer(updateTimes, undefined, initializeTimes);
+  const navigate = useNavigate();
+
+  function submitForm(formData) {
+    const isSubmitted = submitAPI(formData);
+    if (isSubmitted) {
+      navigate('/confirmed', { state: formData });
+    }
+  }
 
   return (
     <main className="site-main">
@@ -43,9 +52,11 @@ function Main() {
             <BookingPage
               availableTimes={availableTimes}
               dispatch={dispatch}
+              submitForm={submitForm}
             />
           }
         />
+        <Route path="/confirmed" element={<ConfirmedBooking />} />
         <Route path="/about" element={<Chicago />} />
         <Route path="/menu" element={<Specials />} />
         <Route path="/order-online" element={<Specials />} />
@@ -55,6 +66,7 @@ function Main() {
             <BookingPage
               availableTimes={availableTimes}
               dispatch={dispatch}
+              submitForm={submitForm}
             />
           }
         />

@@ -1,7 +1,7 @@
 import BookingForm from './BookingForm';
 import BookingSlot from './BookingSlot';
 
-function BookingPage({ availableTimes = [], dispatch }) {
+function BookingPage({ availableTimes = [], dispatch, submitForm }) {
   return (
     <>
       <section className="booking-page" aria-labelledby="booking-heading">
@@ -21,7 +21,11 @@ function BookingPage({ availableTimes = [], dispatch }) {
         <div className="section-inner booking-section__grid">
           <div className="booking-section__card">
             <h3 className="booking-section__heading">Find a Table</h3>
-            <BookingForm availableTimes={availableTimes} dispatch={dispatch} />
+            <BookingForm
+              availableTimes={availableTimes}
+              dispatch={dispatch}
+              submitForm={submitForm}
+            />
           </div>
 
           <div className="booking-section__sidebar">
