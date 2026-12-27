@@ -1,13 +1,60 @@
+:root {
+  --ll-primary-green: #495e57;
+  --ll-primary-yellow: #f4ce14;
+  --ll-secondary-peach: #ee9972;
+  --ll-secondary-light-peach: #fbdabb;
+  --ll-highlight-light-gray: #edefee;
+  --ll-highlight-charcoal: #333333;
+  --ll-white: #ffffff;
+  --ll-black: #000000;
+  --ll-font-display: 'Markazi Text', Georgia, serif;
+  --ll-font-body: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ll-radius-md: 8px;
+  --ll-radius-lg: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--ll-font-body);
+  color: var(--ll-highlight-charcoal);
+  background-color: var(--ll-white);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2 {
+  font-family: var(--ll-font-display);
+  margin: 0;
+  line-height: 1.05;
+}
+
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }

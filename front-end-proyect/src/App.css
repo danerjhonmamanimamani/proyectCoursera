@@ -1,38 +1,238 @@
-.App {
-  text-align: center;
-}
+/* ==========================================================================
+   Little Lemon — Responsive 12-Column CSS Grid & Flexbox Layout
+   ========================================================================== */
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+#root {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 1.25rem;
   min-height: 100vh;
+}
+
+/* Header & Top Navigation (aligned across columns 3–10 on desktop) */
+.site-header {
+  grid-column: 3 / 6;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+
+.site-header__logo {
+  width: 200px;
+  height: auto;
+}
+
+.site-nav {
+  grid-column: 6 / 11;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.5rem 0;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.75rem;
+}
+
+.site-nav__link {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ll-highlight-charcoal);
+  transition: color 0.2s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--ll-primary-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Main Content Area (full-bleed grid container for upcoming sections) */
+.site-main {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  align-content: start;
+}
+
+/* Reusable Responsive Section Helpers */
+.section-inner {
+  grid-column: 3 / 11;
+  width: 100%;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* Footer (full-bleed background with 12-col inner grid) */
+.site-footer {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-highlight-light-gray);
+  padding: 3.5rem 0;
+}
+
+.site-footer__inner {
+  grid-column: 3 / 11;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.site-footer__logo {
+  width: 180px;
+  height: auto;
+}
+
+.site-footer__section {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.75rem;
 }
 
-.App-link {
-  color: #61dafb;
+.site-footer__heading {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--ll-primary-green);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ll-highlight-charcoal);
+}
+
+.site-footer__list a:hover,
+.site-footer__list a:focus-visible {
+  color: var(--ll-primary-green);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Tablet Breakpoint (<= 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .site-header {
+    grid-column: 2 / 5;
   }
-  to {
-    transform: rotate(360deg);
+
+  .site-nav {
+    grid-column: 5 / 12;
+  }
+
+  .site-nav__list {
+    gap: 1.15rem;
+  }
+
+  .section-inner,
+  .site-footer__inner {
+    grid-column: 2 / 12;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Mobile Breakpoint (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  #root {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 0;
+  }
+
+  .site-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-content: center;
+    padding: 1.25rem 1.25rem 0.5rem;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    padding: 0.5rem 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--ll-highlight-light-gray);
+  }
+
+  .site-nav__list {
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .site-main {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .section-inner {
+    grid-column: 1 / -1;
+    padding: 0 1.25rem;
+  }
+
+  .cards-grid,
+  .testimonials-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    grid-template-columns: 1fr;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .site-footer__inner {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
