@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Little Lemon — Responsive 12-Column CSS Grid & Flexbox Layout
+   Little Lemon — Responsive 12-Column CSS Grid & High-Fidelity Styles
    ========================================================================== */
 
 #root {
@@ -10,18 +10,52 @@
   min-height: 100vh;
 }
 
-/* Header & Top Navigation (aligned across columns 3–10 on desktop) */
+/* Reusable Primary Yellow CTA Button (works on both <Link> and <button>) */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  padding: 0.95rem 1.75rem;
+  font-family: var(--ll-font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ll-black);
+  background-color: var(--ll-primary-yellow);
+  border: none;
+  border-radius: var(--ll-radius-lg);
+  box-shadow: var(--ll-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: #e5be0d;
+  transform: translateY(-1px);
+  box-shadow: var(--ll-shadow-md);
+}
+
+.cta-button:focus-visible {
+  outline: 3px solid var(--ll-primary-green);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Header & Navigation Bar
+   ========================================================================== */
 .site-header {
   grid-column: 3 / 6;
   grid-row: 1;
   display: flex;
   align-items: center;
-  padding: 1.5rem 0;
+  padding: 1.25rem 0;
 }
 
 .site-header__logo {
-  width: 200px;
+  width: 202px;
   height: auto;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .site-nav {
@@ -30,32 +64,21 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 1.5rem 0;
+  padding: 1.25rem 0;
 }
 
 .site-nav__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: flex-end;
-  gap: 1.75rem;
+  gap: 0.4rem 0.75rem;
 }
 
 .site-nav__link {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ll-highlight-charcoal);
-  transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
-.site-nav__link:hover,
-.site-nav__link:focus-visible {
-  color: var(--ll-primary-green);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Main Content Area (full-bleed grid container for upcoming sections) */
+/* ==========================================================================
+   Main Container & Shared Grid Helpers
+   ========================================================================== */
 .site-main {
   grid-column: 1 / -1;
   grid-row: 2;
@@ -65,7 +88,6 @@
   align-content: start;
 }
 
-/* Reusable Responsive Section Helpers */
 .section-inner {
   grid-column: 3 / 11;
   width: 100%;
@@ -74,7 +96,7 @@
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .testimonials-grid {
@@ -86,11 +108,434 @@
 .two-col-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: center;
 }
 
-/* Footer (full-bleed background with 12-col inner grid) */
+/* ==========================================================================
+   Hero / CallToAction Section (Figma High-Fidelity Match)
+   ========================================================================== */
+.hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-primary-green);
+  padding: 2.5rem 0 2.75rem;
+  position: relative;
+}
+
+.hero__inner {
+  grid-column: 3 / 11;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.hero__title {
+  color: var(--ll-primary-yellow);
+  margin: 0;
+}
+
+.hero__subtitle {
+  color: var(--ll-white);
+  margin: 0 0 0.5rem;
+}
+
+.hero__description {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ll-white);
+  max-width: 34ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero__media {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero__image {
+  width: 375px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--ll-radius-lg);
+  box-shadow: var(--ll-shadow-md);
+  margin-bottom: -6rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Highlights / This weeks specials!
+   ========================================================================== */
+.specials {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-white);
+  padding: 7rem 0 5rem;
+}
+
+.specials__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.specials__title {
+  font-family: var(--ll-font-display);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 500;
+  color: var(--ll-black);
+  margin: 0;
+}
+
+.special-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ll-highlight-light-gray);
+  border-radius: var(--ll-radius-lg) var(--ll-radius-lg) 0 0;
+  box-shadow: var(--ll-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.special-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ll-shadow-md);
+}
+
+.special-card__image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.special-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.35rem 1.5rem;
+  gap: 1rem;
+}
+
+.special-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.special-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ll-black);
+  margin: 0;
+}
+
+.special-card__price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ll-secondary-peach);
+  white-space: nowrap;
+}
+
+.special-card__description {
+  flex: 1;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ll-primary-green);
+}
+
+.special-card__order {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ll-highlight-charcoal);
+  margin-top: 0.5rem;
+}
+
+.special-card__order:hover {
+  color: var(--ll-primary-green);
+}
+
+.special-card__icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Testimonials / CustomersSay
+   ========================================================================== */
+.testimonials {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-highlight-light-gray);
+  padding: 5.5rem 0;
+}
+
+.testimonials__title {
+  text-align: center;
+  font-size: clamp(2.1rem, 3.5vw, 2.75rem);
+  font-weight: 500;
+  color: var(--ll-highlight-charcoal);
+  margin: 0 0 3rem;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background-color: var(--ll-white);
+  border-radius: 12px;
+  padding: 1.4rem 1.25rem;
+  box-shadow: var(--ll-shadow-sm);
+}
+
+.testimonial-card__stars {
+  font-size: 1.1rem;
+  letter-spacing: 0.15rem;
+  color: var(--ll-primary-yellow);
+}
+
+.testimonial-card__profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testimonial-card__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--ll-primary-green);
+  color: var(--ll-white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.testimonial-card__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ll-highlight-charcoal);
+  margin: 0;
+}
+
+.testimonial-card__review {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ll-primary-green);
+}
+
+/* ==========================================================================
+   About / Chicago Section
+   ========================================================================== */
+.about {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-white);
+  padding: 5.5rem 0;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.about__title {
+  font-family: var(--ll-font-display);
+  font-size: clamp(2.75rem, 4.5vw, 4rem);
+  font-weight: 500;
+  color: var(--ll-primary-green);
+  margin: 0;
+}
+
+.about__subtitle {
+  font-family: var(--ll-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--ll-highlight-charcoal);
+  margin: -0.5rem 0 0.75rem;
+}
+
+.about__description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ll-highlight-charcoal);
+}
+
+.about__media {
+  position: relative;
+  min-height: 420px;
+}
+
+.about__photo {
+  width: 62%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: var(--ll-radius-lg);
+  box-shadow: var(--ll-shadow-md);
+  position: absolute;
+}
+
+.about__photo--back {
+  top: 0;
+  right: 0;
+}
+
+.about__photo--front {
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   BookingPage & BookingForm
+   ========================================================================== */
+.booking-page {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-primary-green);
+  padding: 3.5rem 0 4rem;
+}
+
+.booking-page__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.booking-page__title {
+  color: var(--ll-primary-yellow);
+}
+
+.booking-page__subtitle {
+  color: var(--ll-white);
+}
+
+.booking-page__description {
+  color: var(--ll-highlight-light-gray);
+  font-size: 1.1rem;
+  max-width: 55ch;
+}
+
+.booking-section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.25rem;
+  background-color: var(--ll-white);
+  padding: 4rem 0 5rem;
+}
+
+.booking-section__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.booking-section__card {
+  background-color: var(--ll-highlight-light-gray);
+  border-radius: var(--ll-radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--ll-shadow-sm);
+}
+
+.booking-section__heading {
+  margin-bottom: 1.5rem;
+}
+
+.booking-form {
+  display: grid;
+  max-width: 440px;
+  gap: 20px;
+}
+
+.booking-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.booking-form label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ll-primary-green);
+}
+
+.booking-form input[type='date'],
+.booking-form input[type='number'],
+.booking-form select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(--ll-font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ll-highlight-charcoal);
+  background-color: var(--ll-white);
+  border: 2px solid rgba(73, 94, 87, 0.25);
+  border-radius: var(--ll-radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-form input[type='date']:focus,
+.booking-form input[type='number']:focus,
+.booking-form select:focus {
+  outline: none;
+  border-color: var(--ll-primary-green);
+  box-shadow: 0 0 0 3px rgba(73, 94, 87, 0.18);
+}
+
+.booking-form__submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.booking-form__confirmation {
+  background-color: var(--ll-white);
+  border-left: 4px solid var(--ll-primary-green);
+  border-radius: var(--ll-radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  color: var(--ll-primary-green);
+}
+
+.booking-section__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 .site-footer {
   grid-column: 1 / -1;
   grid-row: 3;
@@ -98,7 +543,8 @@
   grid-template-columns: repeat(12, 1fr);
   column-gap: 1.25rem;
   background-color: var(--ll-highlight-light-gray);
-  padding: 3.5rem 0;
+  border-top: 4px solid var(--ll-primary-green);
+  padding: 3.5rem 0 2rem;
 }
 
 .site-footer__inner {
@@ -112,6 +558,8 @@
 .site-footer__logo {
   width: 180px;
   height: auto;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .site-footer__section {
@@ -122,14 +570,13 @@
 
 .site-footer__heading {
   font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--ll-primary-green);
+  margin-bottom: 0;
 }
 
 .site-footer__list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--ll-highlight-charcoal);
@@ -139,6 +586,24 @@
 .site-footer__list a:focus-visible {
   color: var(--ll-primary-green);
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__bottom {
+  grid-column: 3 / 11;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(73, 94, 87, 0.2);
+}
+
+.site-footer__copyright {
+  font-size: 0.9rem;
+  color: var(--ll-highlight-charcoal);
+}
+
+.site-footer__copyright span {
+  font-weight: 700;
+  color: var(--ll-primary-green);
 }
 
 /* ==========================================================================
@@ -153,23 +618,25 @@
     grid-column: 5 / 12;
   }
 
-  .site-nav__list {
-    gap: 1.15rem;
-  }
-
   .section-inner,
-  .site-footer__inner {
+  .hero__inner,
+  .site-footer__inner,
+  .site-footer__bottom {
     grid-column: 2 / 12;
   }
 
-  .cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero__image {
+    width: 100%;
+    height: 360px;
+    margin-bottom: -3.5rem;
   }
 
-  .testimonials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .specials {
+    padding: 5rem 0 4rem;
   }
 
+  .cards-grid,
+  .testimonials-grid,
   .site-footer__inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -196,42 +663,105 @@
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: center;
-    padding: 0.5rem 1.25rem 1.25rem;
+    padding: 0.5rem 1.25rem 1rem;
     border-bottom: 1px solid var(--ll-highlight-light-gray);
   }
 
   .site-nav__list {
     justify-content: center;
-    gap: 0.75rem 1.25rem;
+    gap: 0.35rem 0.6rem;
   }
 
-  .site-main {
+  nav a {
+    font-size: 0.95rem;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .site-main,
+  .hero,
+  .specials,
+  .testimonials,
+  .about,
+  .booking-page,
+  .booking-section,
+  .site-footer {
     grid-column: 1 / -1;
-    grid-row: 3;
     grid-template-columns: 1fr;
     column-gap: 0;
   }
 
-  .section-inner {
+  .section-inner,
+  .hero__inner,
+  .site-footer__inner,
+  .site-footer__bottom {
     grid-column: 1 / -1;
-    padding: 0 1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .hero {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 280px;
+    margin-bottom: 0;
+  }
+
+  .specials {
+    padding: 3.5rem 0;
+  }
+
+  .specials__header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 2rem;
   }
 
   .cards-grid,
   .testimonials-grid,
-  .two-col-grid {
+  .two-col-grid,
+  .booking-section__grid {
     grid-template-columns: 1fr;
+  }
+
+  .booking-section {
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .booking-section__card {
+    padding: 1.5rem;
+  }
+
+  .testimonials,
+  .about {
+    padding: 3.5rem 0;
+  }
+
+  .about__media {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .about__photo {
+    position: static;
+    width: 100%;
+    height: 240px;
   }
 
   .site-footer {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    grid-template-columns: 1fr;
-    padding: 2.5rem 1.5rem;
+    padding: 2.5rem 0 1.75rem;
   }
 
   .site-footer__inner {
-    grid-column: 1 / -1;
     grid-template-columns: 1fr;
     gap: 2rem;
   }

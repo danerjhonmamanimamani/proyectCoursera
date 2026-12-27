@@ -9,8 +9,10 @@
   --ll-black: #000000;
   --ll-font-display: 'Markazi Text', Georgia, serif;
   --ll-font-body: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --ll-radius-md: 8px;
+  --ll-radius-sm: 8px;
   --ll-radius-lg: 16px;
+  --ll-shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.12);
+  --ll-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
 *,
@@ -22,6 +24,7 @@
 body {
   margin: 0;
   font-family: var(--ll-font-body);
+  font-size: 16px;
   color: var(--ll-highlight-charcoal);
   background-color: var(--ll-white);
   line-height: 1.5;
@@ -29,23 +32,89 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+/* ==========================================================================
+   Typography — Headings, Paragraphs & Spans (Little Lemon Brand Style Guide)
+   ========================================================================== */
+h1 {
+  font-family: var(--ll-font-display);
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ll-primary-green);
+  margin: 0 0 0.25rem;
 }
 
-h1,
 h2 {
   font-family: var(--ll-font-display);
-  margin: 0;
-  line-height: 1.05;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ll-highlight-charcoal);
+  margin: 0 0 0.5rem;
 }
 
-h3,
-h4,
+h3 {
+  font-family: var(--ll-font-body);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ll-primary-green);
+  margin: 0 0 0.5rem;
+}
+
+h4 {
+  font-family: var(--ll-font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ll-black);
+  margin: 0 0 0.35rem;
+}
+
+h5 {
+  font-family: var(--ll-font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ll-primary-green);
+  margin: 0 0 0.25rem;
+}
+
+h6 {
+  font-family: var(--ll-font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  color: var(--ll-highlight-charcoal);
+  margin: 0 0 0.25rem;
+}
+
 p {
+  font-family: var(--ll-font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 65ch;
+  color: var(--ll-primary-green);
   margin: 0;
+}
+
+span {
+  font-family: var(--ll-font-body);
+  font-weight: 500;
+  color: var(--ll-secondary-peach);
+}
+
+/* ==========================================================================
+   Navigation Elements — nav, ul, li, a
+   ========================================================================== */
+nav {
+  font-family: var(--ll-font-body);
 }
 
 ul {
@@ -54,7 +123,96 @@ ul {
   padding: 0;
 }
 
+li {
+  line-height: 1.4;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+nav li {
+  display: inline-flex;
+  align-items: center;
+}
+
 a {
   color: inherit;
   text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--ll-radius-sm);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ll-highlight-charcoal);
+}
+
+nav a:hover {
+  color: var(--ll-primary-green);
+  background-color: var(--ll-highlight-light-gray);
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--ll-primary-yellow);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Images & Semantic Surface Elements — img, article, aside, button
+   ========================================================================== */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--ll-radius-lg);
+}
+
+article {
+  background-color: var(--ll-highlight-light-gray);
+  border-radius: var(--ll-radius-lg);
+  box-shadow: var(--ll-shadow-sm);
+  overflow: hidden;
+}
+
+aside {
+  background-color: var(--ll-secondary-light-peach);
+  border-radius: var(--ll-radius-sm);
+  padding: 1rem 1.25rem;
+}
+
+button {
+  font-family: var(--ll-font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ll-black);
+  background-color: var(--ll-primary-yellow);
+  border: none;
+  border-radius: var(--ll-radius-lg);
+  padding: 0.9rem 1.75rem;
+  cursor: pointer;
+  box-shadow: var(--ll-shadow-sm);
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  background-color: #e5be0d;
+  transform: translateY(-1px);
+  box-shadow: var(--ll-shadow-md);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ll-primary-green);
+  outline-offset: 2px;
 }

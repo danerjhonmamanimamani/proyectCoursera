@@ -1,13 +1,15 @@
+import { Link } from 'react-router-dom';
+
 function Nav() {
   return (
     <nav className="site-nav" aria-label="Main navigation">
       <ul className="site-nav__list">
-        <li><a className="site-nav__link" href="/">Home</a></li>
-        <li><a className="site-nav__link" href="/about">About</a></li>
-        <li><a className="site-nav__link" href="/menu">Menu</a></li>
-        <li><a className="site-nav__link" href="/reservations">Reservations</a></li>
-        <li><a className="site-nav__link" href="/order-online">Order Online</a></li>
-        <li><a className="site-nav__link" href="/login">Login</a></li>
+        <li><Link className="site-nav__link" to="/">Home</Link></li>
+        <li><Link className="site-nav__link" to="/about">About</Link></li>
+        <li><Link className="site-nav__link" to="/menu">Menu</Link></li>
+        <li><Link className="site-nav__link" to="/booking">Reservations</Link></li>
+        <li><Link className="site-nav__link" to="/order-online">Order Online</Link></li>
+        <li><Link className="site-nav__link" to="/login">Login</Link></li>
       </ul>
     </nav>
   );
