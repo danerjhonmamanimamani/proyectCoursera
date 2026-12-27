@@ -1,6 +1,9 @@
 import BookingForm from './BookingForm';
 import BookingSlot from './BookingSlot';
 
+/**
+ * Reservation page combining the BookingForm with live available time slots.
+ */
 function BookingPage({ availableTimes = [], dispatch, submitForm }) {
   return (
     <>
@@ -40,11 +43,15 @@ function BookingPage({ availableTimes = [], dispatch, submitForm }) {
 
             <div className="booking-slots-card" aria-live="polite">
               <h4>Available Time Slots</h4>
-              <ul className="booking-slots-list" aria-label="Available reservation times">
-                {availableTimes.map((slot) => (
-                  <BookingSlot key={slot} time={slot} />
-                ))}
-              </ul>
+              {availableTimes.length > 0 ? (
+                <ul className="booking-slots-list" aria-label="Available reservation times">
+                  {availableTimes.map((slot) => (
+                    <BookingSlot key={slot} time={slot} />
+                  ))}
+                </ul>
+              ) : (
+                <p>No time slots are currently available for this date.</p>
+              )}
             </div>
           </div>
         </div>

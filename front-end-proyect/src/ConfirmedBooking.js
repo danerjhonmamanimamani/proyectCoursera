@@ -1,5 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 
+/**
+ * Displays confirmation details after a table reservation succeeds.
+ */
 function ConfirmedBooking() {
   const location = useLocation();
   const booking = location.state;
@@ -15,8 +18,9 @@ function ConfirmedBooking() {
             Booking Confirmed!
           </h1>
           <p className="confirmed-card__message">
-            Your table reservation at Little Lemon Chicago has been confirmed. We
-            look forward to welcoming you!
+            {booking
+              ? 'Your table reservation at Little Lemon Chicago has been confirmed. We look forward to welcoming you!'
+              : 'Your reservation has been confirmed. If you arrived here directly, you can create a new table reservation below.'}
           </p>
 
           {booking && (

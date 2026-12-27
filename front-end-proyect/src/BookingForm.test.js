@@ -236,4 +236,35 @@ describe('Reducer and booking submission integration', () => {
     expect(screen.getByRole('heading', { name: /Booking Confirmed!/i })).toBeInTheDocument();
     expect(screen.getByText(validDate)).toBeInTheDocument();
   });
+
+  test('displays meaningful error message when no time slots are available', () => {
+    render(<BookingForm availableTimes={[]} dispatch={jest.fn()} />);
+
+    expect(
+      screen.getByText(/no time slots are available for the selected date/i)
+    ).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Make Your reservation')).toBeDisabled();
+  });
+
+  test('displays meaningful error message if submitAPI returns false', () => {
+    window.fetchAPI = jest.fn(() => ['17:00', '19:00']);
+    window.submitAPI = jest.fn(() => false);
+    const validDate = getFutureDateString(5);
+
+    render(
+      <MemoryRouter initialEntries={['/booking']}>
+        <Main />
+      </MemoryRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText('Choose date'), {
+      target: { value: validDate },
+    });
+    fireEvent.click(screen.getByDisplayValue('Make Your reservation'));
+
+    expect(window.submitAPI).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByText(/could not complete your reservation right now/i)
+    ).toBeInTheDocument();
+  });
 });
