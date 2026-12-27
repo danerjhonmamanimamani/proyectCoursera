@@ -1,6 +1,7 @@
 import BookingForm from './BookingForm';
+import BookingSlot from './BookingSlot';
 
-function BookingPage() {
+function BookingPage({ availableTimes = [], dispatch }) {
   return (
     <>
       <section className="booking-page" aria-labelledby="booking-heading">
@@ -20,17 +21,28 @@ function BookingPage() {
         <div className="section-inner booking-section__grid">
           <div className="booking-section__card">
             <h3 className="booking-section__heading">Find a Table</h3>
-            <BookingForm />
+            <BookingForm availableTimes={availableTimes} dispatch={dispatch} />
           </div>
 
-          <aside className="booking-section__info">
-            <h4>Dining Hours &amp; Details</h4>
-            <p>
-              We welcome dinner reservations daily from 17:00 to 22:00 at our
-              Chicago bistro. For groups larger than 10 guests, please call us
-              directly at (312) 555-0192.
-            </p>
-          </aside>
+          <div className="booking-section__sidebar">
+            <aside className="booking-section__info">
+              <h4>Dining Hours &amp; Details</h4>
+              <p>
+                We welcome dinner reservations daily from 17:00 to 22:00 at our
+                Chicago bistro. For groups larger than 10 guests, please call us
+                directly at (312) 555-0192.
+              </p>
+            </aside>
+
+            <div className="booking-slots-card">
+              <h4>Available Time Slots</h4>
+              <ul className="booking-slots-list">
+                {availableTimes.map((slot) => (
+                  <BookingSlot key={slot} time={slot} />
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
     </>
